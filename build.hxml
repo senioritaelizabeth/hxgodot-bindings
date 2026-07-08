@@ -1,0 +1,5 @@
+-cp src
+-lib godot-api-generator
+-lib json2object
+--main BuildPublish
+--interp

@@ -1,0 +1,13 @@
+{
+  "name": "hxgodot-bindings",
+  "url" : "https://github.com/senioritaelizabeth/hxgodot-bindings",
+  "license": "MIT",
+  "tags": ["cross", "useless"],
+  "description": "Godot.",
+  "version": "0.0.0",
+  "classPath": "src/",
+  "releasenote": "....",
+  "contributors": ["SomeRanDev", "senioritaelizabeth"],
+  "dependencies": {
+  }
+}
