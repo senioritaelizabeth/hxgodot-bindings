@@ -1,0 +1,17 @@
+{
+  "name": "hxgodot-bindings",
+  "description": "Godot.",
+  "classPath": "src/",
+  "dependencies": {},
+  "url": "https://github.com/senioritaelizabeth/hxgodot-bindings",
+  "contributors": [
+    "SomeRanDev",
+    "senioritaelizabeth"
+  ],
+  "version": "4.4.1-stable",
+  "releasenote": "....",
+  "tags": [
+    "bindings"
+  ],
+  "license": "MIT"
+}

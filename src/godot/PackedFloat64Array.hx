@@ -1,0 +1,63 @@
+/**
+	Generated using Godot Bindings Generator for Haxe.
+	https://github.com/SomeRanDev/Haxe-GodotBindingsGenerator
+**/
+package godot;
+/**
+	An array specifically designed to hold 64-bit floating-point values (double). Packs data tightly, so it saves memory for large array sizes.
+	If you only need to pack 32-bit floats tightly, see [PackedFloat32Array] for a more memory-friendly alternative.
+	[b]Differences between packed arrays, typed arrays, and untyped arrays:[/b] Packed arrays are generally faster to iterate on and modify compared to a typed array of the same type (e.g. [PackedFloat64Array] versus [code]Array[float][/code]). Also, packed arrays consume less memory. As a downside, packed arrays are less flexible as they don't offer as many convenience methods such as [method Array.map]. Typed arrays are in turn faster to iterate on and modify than untyped arrays.
+	[b]Note:[/b] Packed arrays are always passed by reference. To get a copy of an array that can be modified independently of the original array, use [method duplicate]. This is [i]not[/i] the case for built-in properties and methods. The returned packed array of these are a copies, and changing it will [i]not[/i] affect the original value. To update a built-in property you need to modify the returned array, and then assign it to the property again.
+**/
+@:forward @:forward.new @:forwardStatics @:copyType extern abstract PackedFloat64Array(godot.PackedFloat64Array_Fields) {
+	@:arrayAccess
+	public inline function arrayAccessGet(key:Int):Float {
+		return untyped #if gdscript __gdscript__ #else __cpp__ #end("({0}[{1}])", this, key);
+	}
+	@:arrayAccess
+	public inline function arrayAccessSet(key:Int, value:Float):Float {
+		untyped #if gdscript __gdscript__ #else __cpp__ #end("{0}[{1}] = {2}", this, key, value);
+		return value;
+	}
+	@:op(A == B)
+	public static inline function eq(self:godot.PackedFloat64Array, other:Dynamic):Bool {
+		return untyped #if gdscript __gdscript__ #else __cpp__ #end("(({0}) == ({1}))", self, other);
+	}
+	@:op(A != B)
+	public static inline function notEq(self:godot.PackedFloat64Array, other:Dynamic):Bool {
+		return untyped #if gdscript __gdscript__ #else __cpp__ #end("(({0}) != ({1}))", self, other);
+	}
+	@:op(!A)
+	public static inline function not(self:godot.PackedFloat64Array):Bool {
+		return untyped #if gdscript __gdscript__ #else __cpp__ #end("(!{0})", self);
+	}
+	@:op(A in B)
+	public static inline function inOp(self:godot.PackedFloat64Array, other:godot.Dictionary):Bool {
+		return untyped #if gdscript __gdscript__ #else __cpp__ #end("(({0}) in ({1}))", self, other);
+	}
+	@:op(A in B)
+	public static inline function inOp2(self:godot.PackedFloat64Array, other:GodotArray):Bool {
+		return untyped #if gdscript __gdscript__ #else __cpp__ #end("(({0}) in ({1}))", self, other);
+	}
+	/**
+		Returns [code]true[/code] if contents of both arrays are the same, i.e. they have all equal doubles at the corresponding indices.
+	**/
+	@:op(A == B)
+	public static inline function eq2(self:godot.PackedFloat64Array, other:godot.PackedFloat64Array):Bool {
+		return untyped #if gdscript __gdscript__ #else __cpp__ #end("(({0}) == ({1}))", self, other);
+	}
+	/**
+		Returns [code]true[/code] if contents of the arrays differ.
+	**/
+	@:op(A != B)
+	public static inline function notEq2(self:godot.PackedFloat64Array, other:godot.PackedFloat64Array):Bool {
+		return untyped #if gdscript __gdscript__ #else __cpp__ #end("(({0}) != ({1}))", self, other);
+	}
+	/**
+		Returns a new [PackedFloat64Array] with contents of [param right] added at the end of this array. For better performance, consider using [method append_array] instead.
+	**/
+	@:op(A + B)
+	public static inline function add(self:godot.PackedFloat64Array, other:godot.PackedFloat64Array):godot.PackedFloat64Array {
+		return untyped #if gdscript __gdscript__ #else __cpp__ #end("(({0}) + ({1}))", self, other);
+	}
+}
