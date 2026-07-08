@@ -1,0 +1,146 @@
+/**
+	Generated using Godot Bindings Generator for Haxe.
+	https://github.com/SomeRanDev/Haxe-GodotBindingsGenerator
+**/
+package godot;
+/**
+	This is an internal class that handles the OpenXR anchor spatial entity extension.
+**/
+@:generated_godot_api @:bindings_api_type("class") @:is_refcounted(false) @:is_instantiable(true) @:api_type("core") @:is_resource(false) @:is_node(false) extern class OpenXRSpatialAnchorCapability extends godot.OpenXRExtensionWrapper {
+	public function new();
+	/**
+		Returns [code]true[/code] if spatial anchors are supported by the hardware. Only returns a valid value after OpenXR has been initialized.
+	**/
+	@:return_value_meta(null)
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(2240911060.)
+	@:hash_compatibility(null)
+	@:nativeName("is_spatial_anchor_supported")
+	public function is_spatial_anchor_supported():Bool;
+	/**
+		Returns [code]true[/code] if persistent spatial anchors are supported by the hardware. Only returns a valid value after OpenXR has been initialized.
+	**/
+	@:return_value_meta(null)
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(2240911060.)
+	@:hash_compatibility(null)
+	@:nativeName("is_spatial_persistence_supported")
+	public function is_spatial_persistence_supported():Bool;
+	/**
+		Returns [code]true[/code] if this persistence scope is supported by our spatial anchor capability.
+		[b]Note:[/b] Only valid after an OpenXR instance has been created.
+	**/
+	@:return_value_meta(null)
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(3651771626.)
+	@:hash_compatibility(null)
+	@:nativeName("is_persistence_scope_supported")
+	public function is_persistence_scope_supported(scope:godot.OpenXRSpatialAnchorCapability_PersistenceScope):Bool;
+	/**
+		Creates a new persistence context for storing persistent data.
+		[b]Note:[/b] This is an asynchronous method and returns an [OpenXRFutureResult] object with which to track the status, discarding this object will not cancel the creation process. On success [param user_callback] will be called if specified. The result value for this function is the [RID] for our persistence context.
+	**/
+	@:return_value_meta(null)
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(856276630)
+	@:hash_compatibility(null)
+	@:nativeName("create_persistence_context")
+	@:argMeta(1, ":default_value"("Callable()"))
+	#if gdscript @:argMeta(1, ":noNullPad"("Callable()")) #end
+	public function create_persistence_context(scope:godot.OpenXRSpatialAnchorCapability_PersistenceScope, @:default_value("Callable()") #if gdscript @:noNullPad("Callable()") #end ?user_callback:godot.Callable):godot.OpenXRFutureResult;
+	/**
+		Returns the internal handle for this persistence context.
+		[b]Note:[/b] For GDExtension implementations.
+	**/
+	@:return_value_meta("uint64")
+	@:is_const(true)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(2198884583.)
+	@:hash_compatibility(null)
+	@:nativeName("get_persistence_context_handle")
+	public function get_persistence_context_handle(persistence_context:godot.RID):Int;
+	/**
+		Frees a persistence context previously created with [method create_persistence_context].
+	**/
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(2722037293.)
+	@:hash_compatibility(null)
+	@:nativeName("free_persistence_context")
+	public function free_persistence_context(persistence_context:godot.RID):Void;
+	/**
+		Creates a new anchor that will be tracked by the XR runtime. The [param transform] should be a transform in the local space of your [XROrigin3D] node. If [param spatial_context] is not specified the default will be used, this requires [member ProjectSettings.xr/openxr/extensions/spatial_entity/enable_builtin_anchor_detection] to be set. The returned tracker will track the location in case our reference space changes.
+	**/
+	@:return_value_meta(null)
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(607100373)
+	@:hash_compatibility(null)
+	@:nativeName("create_new_anchor")
+	@:argMeta(1, ":default_value"("RID()"))
+	#if gdscript @:argMeta(1, ":noNullPad"("RID()")) #end
+	public function create_new_anchor(transform:godot.Transform3D, @:default_value("RID()") #if gdscript @:noNullPad("RID()") #end ?spatial_context:godot.RID):godot.OpenXRAnchorTracker;
+	/**
+		Remove an anchor previously created with [method create_new_anchor]. If this anchor was persistent you must first call [method unpersist_anchor] and await its callback.
+	**/
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(3579451518.)
+	@:hash_compatibility(null)
+	@:nativeName("remove_anchor")
+	public function remove_anchor(anchor_tracker:godot.OpenXRAnchorTracker):Void;
+	/**
+		Changes this anchor into a persistent anchor. This means its location will be stored on the device and the anchor will be restored the next time your application starts. If [param persistence_context] is not specified the default will be used, this requires [member ProjectSettings.xr/openxr/extensions/spatial_entity/enable_builtin_anchor_detection] to be set.
+		[b]Note:[/b] This is an asynchronous method and returns an [OpenXRFutureResult] object with which to track the status, discarding this object will not cancel the creation process. On success [param user_callback] will be called if specified. The result value for this function is a boolean which will be set to [code]true[/code] on successful completion.
+	**/
+	@:return_value_meta(null)
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(4244202513.)
+	@:hash_compatibility(null)
+	@:nativeName("persist_anchor")
+	@:argMeta(1, ":default_value"("RID()"))
+	#if gdscript @:argMeta(1, ":noNullPad"("RID()")) #end
+	@:argMeta(2, ":default_value"("Callable()"))
+	#if gdscript @:argMeta(2, ":noNullPad"("Callable()")) #end
+	public function persist_anchor(anchor_tracker:godot.OpenXRAnchorTracker, @:default_value("RID()") #if gdscript @:noNullPad("RID()") #end ?persistence_context:godot.RID, @:default_value("Callable()") #if gdscript @:noNullPad("Callable()") #end ?user_callback:godot.Callable):godot.OpenXRFutureResult;
+	/**
+		Removes the persistent data from this anchor. The runtime will not recreate the anchor when your application restarts. If [param persistence_context] is not specified the default will be used, this requires [member ProjectSettings.xr/openxr/extensions/spatial_entity/enabled] to be set.
+		[b]Note:[/b] This is an asynchronous method and returns an [OpenXRFutureResult] object with which to track the status, discarding this object will not cancel the creation process. On success [param user_callback] will be called if specified. The result value for this function is a boolean which will be set to [code]true[/code] on successful completion.
+	**/
+	@:return_value_meta(null)
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(4244202513.)
+	@:hash_compatibility(null)
+	@:nativeName("unpersist_anchor")
+	@:argMeta(1, ":default_value"("RID()"))
+	#if gdscript @:argMeta(1, ":noNullPad"("RID()")) #end
+	@:argMeta(2, ":default_value"("Callable()"))
+	#if gdscript @:argMeta(2, ":noNullPad"("Callable()")) #end
+	public function unpersist_anchor(anchor_tracker:godot.OpenXRAnchorTracker, @:default_value("RID()") #if gdscript @:noNullPad("RID()") #end ?persistence_context:godot.RID, @:default_value("Callable()") #if gdscript @:noNullPad("Callable()") #end ?user_callback:godot.Callable):godot.OpenXRFutureResult;
+}

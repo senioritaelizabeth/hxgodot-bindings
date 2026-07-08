@@ -1,0 +1,27 @@
+/**
+	Generated using Godot Bindings Generator for Haxe.
+	https://github.com/SomeRanDev/Haxe-GodotBindingsGenerator
+**/
+package godot;
+@:cppEnum @:generated_godot_api @:bindings_api_type("global_enum") #if gdscript @:native("Environment.GlowBlendMode") #end @:is_bitfield(false) extern enum Environment_GlowBlendMode {
+	/**
+		Adds the glow effect to the scene.
+	**/
+	GLOW_BLEND_MODE_ADDITIVE();
+	/**
+		Adds the glow effect to the scene after modifying the glow influence based on the scene value; dark values will be highly influenced by glow and bright values will not be influenced by glow. This approach avoids bright values becoming overly bright from the glow effect. [member tonemap_white] is used to determine the maximum scene value where the glow should have no influence. When [member tonemap_mode] is set to [constant TONE_MAPPER_LINEAR], a value of [code]1.0[/code] will be used as the maximum scene value.
+	**/
+	GLOW_BLEND_MODE_SCREEN();
+	/**
+		Adds the glow effect to the tonemapped image after modifying the glow influence based on the image value; dark values and bright values will not be influenced by glow and mid-range values will be highly influenced by glow. This approach avoids bright values becoming overly bright from the glow effect. The glow will have the largest influence on image values of [code]0.25[/code] and will have no influence when applied to image values greater than [code]1.0[/code].
+	**/
+	GLOW_BLEND_MODE_SOFTLIGHT();
+	/**
+		Replaces all pixels' color by the glow effect. This can be used to simulate a full-screen blur effect by tweaking the glow parameters to match the original image's brightness or to preview glow configuration in the editor.
+	**/
+	GLOW_BLEND_MODE_REPLACE();
+	/**
+		Mixes the glow image with the scene image. Best used with [member glow_bloom] to avoid darkening the scene.
+	**/
+	GLOW_BLEND_MODE_MIX();
+}
