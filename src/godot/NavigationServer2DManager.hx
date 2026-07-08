@@ -1,0 +1,34 @@
+/**
+	Generated using Godot Bindings Generator for Haxe.
+	https://github.com/SomeRanDev/Haxe-GodotBindingsGenerator
+**/
+package godot;
+/**
+	[NavigationServer2DManager] is the API for registering [NavigationServer2D] implementations and setting the default implementation.
+	[b]Note:[/b] It is not possible to switch servers at runtime. This class is only used on startup at the server initialization level.
+**/
+@:generated_godot_api @:bindings_api_type("class") @:is_refcounted(false) @:is_instantiable(true) @:api_type("core") @:is_resource(false) @:is_node(false) extern class NavigationServer2DManager extends godot.Object {
+	/**
+		Registers a [NavigationServer2D] implementation by passing a [param name] and a [Callable] that returns a [NavigationServer2D] object.
+	**/
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(2137474292)
+	@:hash_compatibility(null)
+	@:nativeName("register_server")
+	public static function register_server(name:String, create_callback:godot.Callable):Void;
+	/**
+		Sets the default [NavigationServer2D] implementation to the one identified by [param name], if [param priority] is greater than the priority of the current default implementation.
+	**/
+	@:is_const(false)
+	@:is_static(false)
+	@:is_vararg(false)
+	@:is_virtual(false)
+	@:hash(2956805083.)
+	@:hash_compatibility(null)
+	@:nativeName("set_default_server")
+	@:argMeta(1, ":meta"("int32"))
+	public static function set_default_server(name:String, @:meta("int32") priority:Int):Void;
+}
